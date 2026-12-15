@@ -1,5 +1,9 @@
 # Changelog
 
+## [8.0.6](https://pypi.org/project/directory-sso-api-client/8.0.6/)(2026-15-12)
+[Full Changelog](https://github.com/uktrade/directory-sso-api-client/pull/111)
+- Added v1 sha to ci.yml
+
 ## [8.0.4](https://pypi.org/project/directory-sso-api-client/8.0.4/)(2026-07-17)
 [Full Changelog](https://github.com/uktrade/directory-sso-api-client/pull/108)
 - Bump Pytest and Black
