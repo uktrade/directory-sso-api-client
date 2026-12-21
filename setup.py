@@ -5,7 +5,7 @@ with open("README.md", encoding="utf-8") as f:
 
 setup(
     name="directory_sso_api_client",
-    version="8.0.7",
+    version="8.1.0",
     url="https://github.com/uktrade/directory-sso-api-client",
     license="MIT",
     author="Department for Business, Innovation, Science and Trade",
