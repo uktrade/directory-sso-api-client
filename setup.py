@@ -21,7 +21,7 @@ setup(
     extras_require={
         "test": [
             "django>=4.2.10,<6.0",
-            "black==26.3.1",
+            "black==26.10.1",
             "flake8",
             "isort==5.6.4",
             "pytest-cov",
