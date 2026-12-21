@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.0.7](https://pypi.org/project/directory-sso-api-client/8.0.7/)(2026-12-21)
+[Full Changelog](https://github.com/uktrade/directory-sso-api-client/pull/113)
+- Relax `tenacity` pin to `>=9.1.2,<10.0.0`
+- Remove the `[test]` extra; dev/test tooling moved to unpinned PEP 735 dependency groups (`pip install -e . --group dev`)
+- Remove unused tooling (black, isort, flake8, GitPython, pytest-codecov, pre-commit-hooks)
+- Single-source ruff version in `.pre-commit-config.yaml`; add grouped Dependabot config
+
 ## [8.0.6](https://pypi.org/project/directory-sso-api-client/8.0.6/)(2026-15-12)
 [Full Changelog](https://github.com/uktrade/directory-sso-api-client/pull/111)
 - Added v1 sha to ci.yml

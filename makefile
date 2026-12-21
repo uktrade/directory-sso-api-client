@@ -5,10 +5,11 @@ clean:
 	-find . -type d -name "__pycache__" -delete
 
 test_requirements:
-	pip install -e .[test]
+	pip install -e . --group dev
 
-flake8:
-	flake8 . --exclude=.venv --max-line-length=120
+lint:
+	pre-commit run ruff-check --all-files
+	pre-commit run ruff-format --all-files
 
 pytest:
 	pytest . --capture=no -vv
@@ -19,24 +20,20 @@ pytest_codecov:
 		--cov-config=.coveragerc \
 		--cov-report=xml \
 		--cov=. \
-		--codecov \
 		$(ARGUMENTS)
 
-test: flake8 pytest_codecov
+test: lint pytest_codecov
 
 publish:
+	pip install --group release
 	rm -rf build dist; \
-	python setup.py bdist_wheel; \
+	python -m build; \
 	twine upload --username $$DIRECTORY_PYPI_USERNAME --password $$DIRECTORY_PYPI_PASSWORD dist/*
 
-# configuration for black and isort is in pyproject.toml
+# ruff version is pinned in .pre-commit-config.yaml
 autoformat:
-	isort $(PWD)
-	black $(PWD)
+	pre-commit run ruff-format --all-files || true
 
-checks:
-	isort $(PWD) --check
-	black $(PWD) --check --verbose
-	flake8 .
+checks: lint
 
-.PHONY: build clean test_requirements flake8 pytest test publish autoformat checks
+.PHONY: build clean test_requirements lint pytest test publish autoformat checks

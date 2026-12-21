@@ -55,11 +55,16 @@ That will result in the user being authenticate via their sso session cookie and
 $ git clone https://github.com/uktrade/directory-sso-api-client
 $ cd directory-sso-api-client
 $ [create virtual environment and activate]
-$ pip install --upgrade pip
-$ pip install -e .
-$ pip install pre-commit
+$ pip install --upgrade pip  # pip >= 25.1 is required for --group
+$ pip install -e . --group dev
 $ pre-commit install --install-hooks --overwrite -t commit-msg -t pre-commit
 ```
+
+### Dependencies
+
+- Runtime dependencies live in `install_requires` in `setup.py` and use compatible version ranges (not exact pins) so consuming projects can resolve them.
+- Development, test and release tooling lives in `[dependency-groups]` in `pyproject.toml`. These are not published with the package and are intentionally unpinned, so updating them never requires a release.
+- Lint/format tool versions (e.g. ruff) are pinned in one place only: `.pre-commit-config.yaml`. CI runs them via pre-commit.
 
 ## Publish to PyPI
 
