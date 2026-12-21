@@ -4,7 +4,7 @@
 # Lint/format tool versions are pinned in .pre-commit-config.yaml only.
 [dependency-groups]
 test = [
-  "django>=4.2.10,<6.0",
+  "django>=6.1.4,<7.0",
   "pytest>=9",
   "pytest-cov",
   "pytest-django>=3.8.0",
